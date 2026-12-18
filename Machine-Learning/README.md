@@ -1,1 +1,3 @@
-
+# MACHINE LEARNING
+This folder contains everything i learn about machine learning, including algorithm,data processing and stuff...
+Each part will have code and document about what do i do in this part, I wrote most of the context and decorate with AI :)
