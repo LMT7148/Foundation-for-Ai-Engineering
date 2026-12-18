@@ -68,6 +68,40 @@ $$
 
 The number of updates to the weights and bias depends on the number of **epochs** we choose. *(Tip: Feature scaling is recommended for faster convergence).*
 
+### Vectorized Gradient Descent (Matrix Form)
+
+Instead of updating each weight $w_i$ one by one with a loop, we can compute all predictions and gradients at once using matrix operations. This is much faster and matches how we implement it in code (e.g., NumPy):
+
+Let:
+- $X \in \mathbb{R}^{N \times d}$ be the feature matrix ($N$ samples, $d$ features)
+- $W \in \mathbb{R}^{d}$ be the weight vector
+- $y, y_{pred} \in \mathbb{R}^{N}$ be the true and predicted target vectors
+
+1. Compute all predictions:
+
+$$
+y_{pred} = XW + b
+$$
+
+2. Compute the gradients in matrix form:
+
+$$
+\frac{\partial L}{\partial W} = \frac{2}{N} X^T (y_{pred} - y)
+$$
+
+$$
+\frac{\partial L}{\partial b} = \frac{2}{N} \sum_{j=1}^{N} (y_{pred, j} - y_j)
+$$
+
+3. Update $W$ and $b$:
+
+$$
+W = W - lr \cdot \frac{\partial L}{\partial W}
+$$
+
+$$
+b = b - lr \cdot \frac{\partial L}{\partial b}
+$$
 ---
 
 ## Fun Facts
