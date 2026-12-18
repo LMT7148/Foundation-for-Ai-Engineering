@@ -102,6 +102,8 @@ $$
 $$
 b = b - lr \cdot \frac{\partial L}{\partial b}
 $$
+
+
 ---
 
 ## Fun Facts
