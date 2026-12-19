@@ -105,6 +105,8 @@ Y                    # shape: (N, K), one-hot encoded (1 in one column, 0 elsewh
 We use **Categorical Cross-Entropy Loss**:
 $$L = -\frac{1}{N} \sum_{i=1}^{N} \sum_{j=1}^{K} y_{ij} \log(p_{ij})$$
 
+it's complex...But still, DL / DW = (P-Y) ( prove it yourself .-. )
+
 Gradient computation:
 ```python
 dZ = P - Y                                        # shape: (N, K)
