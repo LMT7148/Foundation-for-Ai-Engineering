@@ -40,7 +40,7 @@ $$
 ## Optimization: Gradient Descent (Method 1)
 
 To minimize the loss function, we use **Gradient Descent**:
-
+note : you can learn gradient descent by yourself :3
 1. Initialize $w$ and $b$ randomly.
 2. Compute the prediction: $y_{pred} = W^T x + b$.
 3. Compute the loss (MSE).
