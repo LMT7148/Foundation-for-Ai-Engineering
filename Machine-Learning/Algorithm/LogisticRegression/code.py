@@ -94,3 +94,6 @@ class LogisticRegression_multi_class:
             if(epoch % 100 == 0):
                 loss = (self.compute_loss(p,y))
                 print(f"loss at epoch {epoch} : {loss}")
+#in practice,just import it through sklearn
+from sklearn.linear_model import LogisticRegression
+#...
