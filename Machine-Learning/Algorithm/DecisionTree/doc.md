@@ -72,8 +72,7 @@ Most models will split a node with numerical features (if chosen) into 2 child n
 ### 3.2. Categorical Features
 
 #### Multiway Splits
-Simply put, each value of the feature corresponds to one node, but it doesn't work well on high-cardinality features (zip code, ID, etc.).
-*(Note: We will deal with high-cardinality features in another chapter.)*
+Simply put each value of the feature corresponds to one node, but it doesn't work well on high-cardinality features (zip code, ID, etc.).
 
 #### Binary Subset Splits
 Fun fact: most modern models based on decision trees exclusively build binary trees, hence this method.
@@ -99,7 +98,16 @@ One drawback of Decision Trees is that they easily overfit if we don't stop spli
 * **Pre-pruning:** Stops the tree before it fully grows.
   * Hyperparameters: `max_depth`, `min_samples_leaf`, `min_information_gain`, `max_leaf_nodes`, etc.
 * **Post-pruning:** Trims the tree after it has fully grown.
-  * *Cost-complexity pruning:* Adds a penalty proportional to the number of leaves. Increase the penalty to get smaller trees.
+  * *Cost-complexity pruning:* Adds a penalty proportional to the number of leaves. Increase the penalty to get smaller trees.It minimizes the penalized error score:
+
+  $$R_\alpha(T) = R(T) + \alpha |T|$$
+    - $R(T)$: Total training error/impurity across the leaves of tree $T$ (e.g., misclassification rate, Gini impurity, or RSS/MSE).
+    - $|T|$: Number of leaf (terminal) nodes in the tree.
+    - $\alpha \ge 0$: Complexity (regularization) hyperparameter controlling the penalty per leaf.
+    
+    To decide whether to collapse an internal node $t$ (and its subtree $T_t$) into a single leaf, use the **effective cost** ($\alpha_{\text{eff}}$):
+    $$\alpha_{\text{eff}}(t) = \frac{R(t) - R(T_t)}{|T_t| - 1}$$
+  
   * *Reduced error pruning:* Removes a subtree if the validation error does not increase.
 
 ---
