@@ -19,7 +19,7 @@ class Node:
         self.split_att = None
         self.label = None
         self.depth = depth
-        self.order = None
+        self.order = None # order of values of split_attributes correspond to children_node
 
 #Decision Tree
 class ID3:
@@ -31,7 +31,13 @@ class ID3:
 
     def fit(self,data,target):
         self.data = data
+        if isinstance(target, pd.DataFrame):
+            target = target.iloc[:, 0] # turn back to Series
         self.target = target
+        
+        self.data = data.reset_index(drop=True)
+        self.target = target.reset_index(drop=True)
+        
         self.idx = list(range(len(data)))
         self.attributes = data.columns.tolist()
         # Start from the root
@@ -70,7 +76,7 @@ class ID3:
             splits = []
             for val in value:
                 ids = sub_data[sub_data[att] == val].index.tolist()
-                splits.append([i - 1 for i in ids])
+                splits.append([i for i in ids])
             Sum = 0 
             for split in splits :
 
@@ -108,9 +114,7 @@ class ID3:
         for i in range(idx):
             data_point = X.iloc[i, :]
             node = self.root
-            check = False
             while node.children:
-                check = True # so this tree is not just a stump
                 cnt = 0
                 matched = False
                 att = node.split_att
@@ -126,3 +130,5 @@ class ID3:
             else: # do this if it end normally,not break
                 res[i] = node.label
         return res
+
+# %%
