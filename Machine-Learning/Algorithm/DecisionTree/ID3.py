@@ -30,11 +30,8 @@ class ID3:
         self.max_leaf_nodes  = max_leaf_nodes # stop splitting if tree has this value of leaf_nodes
 
     def fit(self,data,target):
-        self.data = data
         if isinstance(target, pd.DataFrame):
             target = target.iloc[:, 0] # turn back to Series
-        self.target = target
-        
         self.data = data.reset_index(drop=True)
         self.target = target.reset_index(drop=True)
         
@@ -45,9 +42,9 @@ class ID3:
         queue = [self.root]
         self.leaves = len(queue)
         while queue:
-            curr_node = queue.pop()
+            curr_node = queue.pop(0) # pick and remove the first element of queue
             #Decide splitting or not
-            if(curr_node.depth < self.max_depth):
+            if(curr_node.depth < self.max_depth and curr_node.entropy > 0):
                 self.split(curr_node)
                 if(not curr_node.children):
                     curr_node.label = self.Node_label(curr_node.idx)
@@ -76,7 +73,7 @@ class ID3:
             splits = []
             for val in value:
                 ids = sub_data[sub_data[att] == val].index.tolist()
-                splits.append([i for i in ids])
+                splits.append(ids)
             Sum = 0 
             for split in splits :
 
