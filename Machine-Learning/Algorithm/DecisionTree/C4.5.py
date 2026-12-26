@@ -41,7 +41,7 @@ class C4_5:
         self.target = target.reset_index(drop=True)
         self.num_order = {}
 
-        self.cat_cols = data.select_dtypes(include = ['category']).columns.tolist()
+        self.cat_cols = data.select_dtypes(include =['category', 'object', 'string']).columns.tolist()
         self.num_cols = data.select_dtypes(include = [np.number]).columns.tolist()
         self.presorted_col = []
         i = 0
