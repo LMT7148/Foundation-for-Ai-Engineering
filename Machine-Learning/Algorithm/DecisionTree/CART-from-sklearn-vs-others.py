@@ -4,12 +4,12 @@ import pandas as pd
 from ucimlrepo import fetch_ucirepo
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
-from Algorithm.DecisionTree.C45 import *
+from C45 import *
 # Dataset id : look up on internet
 #   19  = Car Evaluation (4 nhãn, mất cân bằng - mặc định)
 #   101 = Tic-Tac-Toe Endgame (2 nhãn, dễ thấy overfitting)
 #   105 = Congressional Voting Records (2 nhãn, có dữ liệu thiếu)
-DATASET_ID = 27
+DATASET_ID = 19
 # 1. dataset downloading
 dataset = fetch_ucirepo(id=DATASET_ID)
 print("Dataset:", dataset.metadata.name)
@@ -36,7 +36,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # Predict with ID3
 
 model = C4_5(
-    max_depth=5,
+    max_depth=10,
     min_information_gain=1e-4,
     min_sample_leaf= 1,
     max_leaf_nodes=None,
